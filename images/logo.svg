@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#0b4014" stroke="#ffd24a" stroke-width="4"/>
+  <path d="M60 18 L68 48 L98 48 L74 66 L82 96 L60 78 L38 96 L46 66 L22 48 L52 48 Z" fill="#ffd24a"/>
+  <text x="60" y="110" font-size="10" font-family="Poppins, Arial" text-anchor="middle" fill="#fff">LA-BO.N.J.C</text>
+</svg>

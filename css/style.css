@@ -1,0 +1,137 @@
+
+:root{
+  --green: #0b4014;
+  --dark: #14100f;
+  --yellow: #ffc107;
+  --accent: #f4b400;
+  --red: #e53935;
+  --muted: #f3efe9;
+  --max-width: 1200px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#222;
+  margin:0;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.container{
+  width:90%;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* Header */
+.site-header{
+  background:var(--green);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 2px 0 rgba(0,0,0,0.15);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:10px 0;
+}
+.logo{height:54px}
+.logo img{height:54px}
+
+/* nav */
+.main-nav{display:flex;gap:18px;align-items:center;flex:1;justify-content:center}
+.main-nav a{color:#fff;font-weight:500;letter-spacing:0.2px}
+.header-actions{display:flex;gap:10px;align-items:center;justify-self:flex-end}
+.lang{background:#fff;border-radius:2px;padding:4px 8px;font-weight:600;border:none;cursor:pointer}
+.lang.active{background:var(--green);color:#fff;border:1px solid #fff;padding:4px 8px}
+.btn{border:none;padding:8px 14px;border-radius:4px;font-weight:700;cursor:pointer}
+.btn-yellow{background:var(--yellow);color:#000}
+.btn-red{background:var(--red);color:#fff}
+
+/* burger */
+.burger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;height:560px;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('../images/hero.jpg');background-size:cover;background-position:center;filter:brightness(0.45)}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:30px;border-radius:6px;max-width:950px}
+.hero-sub{font-family:'Poppins';font-weight:600;color:#fff;margin-bottom:10px;text-transform:none;line-height:1.2}
+.hero-title{font-family:'Montserrat', 'Poppins';font-weight:900;font-size:56px;line-height:0.95;margin:10px 0;text-transform:uppercase;letter-spacing:1px}
+.hero-desc{max-width:820px;margin:12px auto;font-size:18px;color:#e9efe9}
+
+/* small yellow underline */
+.hero-inner::after{content:'';display:block;width:120px;height:6px;background:var(--accent);margin:12px auto;border-radius:3px}
+
+/* CTA pill */
+.hero-cta{display:inline-flex;align-items:center;margin-top:18px;gap:8px}
+.pill{padding:12px 22px;border-radius:30px;font-weight:700;cursor:pointer;border:3px solid var(--yellow);box-shadow:0 4px 0 rgba(0,0,0,0.15)}
+.pill.black{background:transparent;color:#fff;border-color:var(--yellow);text-transform:lowercase}
+.pill.yellow{background:var(--yellow);color:#000;min-width:70px;text-transform:lowercase}
+
+/* Countdown */
+.countdown-wrap{background:var(--dark);color:#fff;padding-bottom:6px}
+.countdown{display:flex;gap:24px;justify-content:center;align-items:center;padding:26px 0;font-weight:800}
+.countdown .time{display:flex;flex-direction:column;align-items:center}
+.countdown .time span{font-size:48px;color:var(--yellow);display:block;line-height:1}
+.countdown .time small{font-size:16px;color:#fff;margin-top:6px;display:block}
+
+/* deadline */
+.deadline{background:var(--red);color:#fff;padding:8px 0;text-align:center;font-weight:700}
+
+/* President */
+.president{display:flex;gap:30px;align-items:flex-start;padding:48px 0;background:#fff}
+.pres-img{width:320px;border-radius:6px;object-fit:cover;height:auto}
+.pres-text{flex:1;font-size:15px;line-height:1.6;color:#222}
+
+/* Seminar */
+.seminar{background:var(--muted);padding:60px 0}
+.seminar-inner{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.seminar-text{flex-basis:520px}
+.seminar-text h2{font-family:'Montserrat';font-size:28px;margin-bottom:12px;color:#3b2e2b}
+.seminar-text p{color:#4b3f3b;line-height:1.7}
+.seminar-img{width:380px;border-radius:6px;object-fit:cover}
+
+/* responsiveness */
+@media(max-width:900px){
+  .main-nav{display:none;position:absolute;left:0;top:70px;width:100%;flex-direction:column;background:var(--green);padding:12px 18px;gap:8px}
+  .main-nav a{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .main-nav.active{display:flex}
+  .burger{display:block}
+  .hero-title{font-size:36px}
+  .hero{height:480px}
+  .countdown .time span{font-size:36px}
+  .pres-img{width:100%}
+  .seminar-img{width:100%}
+  .header-inner{align-items:center}
+}
+
+@media(max-width:520px){
+  .hero{height:420px}
+  .hero-title{font-size:28px}
+  .pill{padding:10px 14px}
+  .countdown{flex-wrap:wrap;gap:12px;padding:18px}
+  .hero-inner, .hero-title, .hero-desc, .hero-sub, .pres-text, .seminar-text {
+    text-align:center !important;
+  }
+  .president {
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .pres-img, .seminar-img {
+    margin:0 auto;
+    display:block;
+  }
+  .seminar-inner {
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+}
